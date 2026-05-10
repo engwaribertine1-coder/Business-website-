@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechBiz Solutions</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  color: #333;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #6c63ff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #555;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover { color: #6c63ff; }
+
+.nav-btn {
+  background: #6c63ff;
+  color: #fff !important;
+  padding: 10px 24px;
+  border-radius: 25px;
+}
+
+.nav-btn:hover { background: #5a52d5; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-content h1 span { color: #6c63ff; }
+
+.hero-content p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 36px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover { background: #5a52d5; transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: #6c63ff;
+  border: 2px solid #6c63ff;
+}
+
+.btn-outline:hover { background: #6c63ff; color: #fff; transform: translateY(-2px); }
+
+/* SERVICES */
+.services {
+  padding: 80px 60px;
+  text-align: center;
+  background: #fff;
+}
+
+.section-tag {
+  color: #6c63ff;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.services h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.services > p {
+  color: #888;
+  margin-bottom: 50px;
+  font-size: 16px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.service-card {
+  background: #f9f9ff;
+  border-radius: 16px;
+  padding: 36px 24px;
+  border: 1px solid #ede9fe;
+  transition: all 0.3s;
+  text-align: left;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(108,99,255,0.15);
+  border-color: #6c63ff;
+}
+
+.service-icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: #888;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ABOUT */
+.about {
+  padding: 80px 60px;
+  background: #f5f3ff;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-text { flex: 1; min-width: 280px; }
+
+.about-text h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+}
+
+.about-text h2 span { color: #6c63ff; }
+
+.about-text p {
+  color: #666;
+  line-height: 1.8;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.about-stats {
+  flex: 1;
+  min-width: 280px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(108,99,255,0.1);
+}
+
+.stat-box h3 {
+  font-size: 36px;
+  color: #6c63ff;
+  font-weight: 800;
+}
+
+.stat-box p {
+  color: #888;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* PORTFOLIO */
+.portfolio {
+  padding: 80px 60px;
+  background: #fff;
+  text-align: center;
+}
+
+.portfolio h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.portfolio > p {
+  color: #888;
+  margin-bottom: 50px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.portfolio-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #ede9fe;
+  transition: all 0.3s;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(108,99,255,0.15);
+}
+
+.portfolio-img {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+}
+
+.portfolio-info { padding: 20px; }
+
+.portfolio-info h3 {
+  font-size: 18px;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.portfolio-info p {
+  color: #888;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  padding: 80px 60px;
+  background: #f5f3ff;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.testimonials > p {
+  color: #888;
+  margin-bottom: 50px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(108,99,255,0.1);
+}
+
+.stars { color: #f59e0b; font-size: 18px; margin-bottom: 12px; }
+
+.testimonial-card p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.client {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.client-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: #ede9fe;
+}
+
+.client-info h4 { font-size: 15px; color: #1a1a2e; }
+.client-info p { font-size: 13px; color: #888; }
+
+/* CONTACT */
+.contact {
+  padding: 80px 60px;
+  background: #fff;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.contact > p {
+  color: #888;
+  margin-bottom: 50px;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: #f9f9ff;
+  border: 1px solid #ede9fe;
+  border-radius: 12px;
+  padding: 16px;
+  color: #333;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: #6c63ff; }
+
+.contact-form textarea { height: 140px; resize: none; }
+
+.contact-form button {
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover { background: #5a52d5; }
+
+/* FOOTER */
+footer {
+  padding: 30px 60px;
+  background: #1a1a2e;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+footer span { color: #6c63ff; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  nav ul { display: none; }
+  .hero-content h1 { font-size: 36px; }
+  .about, .services, .portfolio, .testimonials, .contact { padding: 60px 20px; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+
+  <nav>
+    <div class="logo">TechBiz.</div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact" class="nav-btn">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Grow Your Business<br>With <span>Digital Solutions</span></h1>
+      <p>We help small businesses and startups build a powerful online presence with modern, responsive websites.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn btn-primary">Our Services</a>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section class="services" id="services">
+    <div class="section-tag">What We Do</div>
+    <h2>Our Services</h2>
+    <p>Everything your business needs to succeed online</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Website Design</h3>
+        <p>Clean, modern and responsive websites that look great on all devices and convert visitors to customers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>Landing Pages</h3>
+        <p>High converting landing pages designed to capture leads and grow your business fast.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Mobile Responsive</h3>
+        <p>All websites are fully optimized for mobile phones, tablets and desktop computers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Fast Delivery</h3>
+        <p>Get your website delivered in as little as 3 days without compromising on quality.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <div class="section-tag">Who We Are</div>
+      <h2>About <span>TechBiz</span></h2>
+      <p>We are a team of passionate web developers dedicated to helping small businesses and startups establish a strong online presence.</p>
+      <p>Using the latest technologies like HTML, CSS and JavaScript, we build websites that are not only beautiful but also fast, secure and easy to use.</p>
+      <br>
+      <a href="#contact" class="btn btn-primary">Work With Us</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <h3>50+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-box">
+        <h3>98%</h3>
+        <p>Client Satisfaction</p>
+      </div>
+      <div class="stat-box">
+        <h3>3</h3>
+        <p>Days Avg Delivery</p>
+      </div>
+      <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Support Available</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+
+  <section class="portfolio" id="portfolio">
+    <div class="section-tag">Our Work</div>
+    <h2>Recent Projects</h2>
+    <p>Some of the websites we have built for our clients</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="portfolio-img" style="background:#f0fdf4;">🍽️</div>
+        <div class="portfolio-info">
+          <h3>Restaurant Website</h3>
+          <p>A modern restaurant website with menu, gallery and online reservation system.</p>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="portfolio-img" style="background:#eff6ff;">💼</div>
+        <div class="portfolio-info">
+          <h3>Corporate Portfolio</h3>
+          <p>A professional corporate website with services, team and contact sections.</p>
+        </div>
+      </div>
+      <div class="portfolio-card">
+        <div class="portfolio-img" style="background:#fdf4ff;">🛍️</div>
+        <div class="portfolio-info">
+          <h3>Product Landing Page</h3>
+          <p>A high converting product landing page with animations and call to action.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section class="testimonials">
+    <div class="section-tag">Reviews</div>
+    <h2>What Clients Say</h2>
+    <p>Don't just take our word for it</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"TechBiz built an amazing website for my restaurant. My customers love it and I've seen a big increase in reservations!"</p>
+        <div class="client">
+          <div class="client-avatar">👨</div>
+          <div class="client-info">
+            <h4>John Smith</h4>
+            <p>Restaurant Owner</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Fast delivery, great communication and the website looks exactly how I imagined it. Highly recommended!"</p>
+        <div class="client">
+          <div class="client-avatar">👩</div>
+          <div class="client-info">
+            <h4>Sarah Johnson</h4>
+            <p>Small Business Owner</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Professional, affordable and delivered on time. My new website has helped me get more clients online!"</p>
+        <div class="client">
+          <div class="client-avatar">👨</div>
+          <div class="client-info">
+            <h4>Michael Brown</h4>
+            <p>Startup Founder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="contact" id="contact">
+    <div class="section-tag">Get In Touch</div>
+    <h2>Contact Us</h2>
+    <p>Ready to build your website? Let's talk!</p>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <input type="text" placeholder="Your Business Name" />
+      <textarea placeholder="Tell us about your project..."></textarea>
+      <button onclick="alert('Message sent! We will get back to you within 24 hours 😄')">Send Message</button>
+    </div>
+  </section>
+
+  
+
+  <footer>
+    <p>Built with ❤️ by <span>TechBiz Solutions</span> | © 2026 All rights reserved</p>
+  </footer>
+
+</body>
+</html>
